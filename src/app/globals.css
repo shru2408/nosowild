@@ -1,0 +1,120 @@
+
+@import "tailwindcss";
+
+/* ==========================================
+   NOSOWILD DESIGN SYSTEM
+========================================== */
+
+:root {
+  --background: #f8f6f0;
+  --foreground: #1f2923;
+
+  --forest: #142d24;
+  --pine: #254a37;
+  --gold: #c3a77b;
+  --sand: #e9dfce;
+  --ivory: #f8f6f0;
+
+  --muted: #68756d;
+  --border: #dedfd6;
+  --white: #ffffff;
+
+  --success: #237a46;
+  --error: #b42318;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-forest: var(--forest);
+  --color-pine: var(--pine);
+  --color-gold: var(--gold);
+  --color-sand: var(--sand);
+  --color-ivory: var(--ivory);
+  --color-muted: var(--muted);
+
+  --font-sans: var(--font-geist-sans);
+  --font-heading: var(--font-playfair);
+}
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+/* ==========================================
+   REUSABLE CONTAINER
+========================================== */
+
+.site-container {
+  width: min(100% - 48px, 1280px);
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    width: calc(100% - 32px);
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
